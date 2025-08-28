@@ -1,0 +1,22 @@
+<!doctype html>
+<html>
+    <head>
+        <title>rot.js tutorial game</title>
+        <script src="https://cdn.jsdelivr.net/npm/rot-js@2/dist/rot.js"></script>
+        <script src="./js/context-managers.js"></script>
+        <script src="./js/contexts.js"></script>
+        <script src="./js/foundation.js"></script>
+        <script src="./js/packets.js"></script>
+        <script src="./js/proto-tables.js"></script>
+        <script src="./js/protos.js"></script>
+        <script src="./js/services.js"></script>
+        <script src="./js/views.js"></script>
+    </head>
+    <script>
+        ProtoService.getInstance().loadCharacterList([{num: 100, code: '@'}]);
+        NetworkService.getInstance().loadCharacterList([{num: 100, pos: {x: 10, y: 10}}]);
+    </script>
+    <body onload="TuiGameView.touch().bindNetworkService(NetworkService.getInstance()).render();">
+        <h1>Hello rot.js</h1>
+    </body>
+</html>
