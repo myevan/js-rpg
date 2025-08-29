@@ -11,8 +11,6 @@ class TuiGameView {
     }
 
     constructor() {
-        console.log("ROT.Display creating");
-
         var display = new ROT.Display();
         var container = display.getContainer();
         document.body.appendChild(container);
@@ -22,7 +20,9 @@ class TuiGameView {
     }
 
     bindNetworkService(networkSvc) {
+        console.assert(this.networkSvc == null, "ALREADY_BOUND_NETWORK_SERVICE");
         this.networkSvc = networkSvc;
+        this.networkSvc.evtMgr.addListener(ON_CHARACTER_LIST_LOADED, this.render.bind(this));
         return this;
     }
 

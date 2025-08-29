@@ -38,6 +38,9 @@ class NetworkService {
 
     constructor() {
         var prtSvc = ProtoService.getInstance();
+
+        this.prtSvc = prtSvc;
+        this.evtMgr = new EventManager();
         this.ctxCharacterMgr = new CharacterContextManager(prtSvc);
     }
 
@@ -46,6 +49,8 @@ class NetworkService {
             var pktCharacter = new CharacterPacket(raw);
             this.ctxCharacterMgr.spawn(pktCharacter);
         }
+
+        this.evtMgr.emit(ON_CHARACTER_LIST_LOADED);
         return this;
     }
 }
