@@ -1,7 +1,7 @@
 class ProtoService {
     static __instance = null;
 
-    static getInstance() {
+    static get() {
         if (ProtoService.__instance) {
             return ProtoService.__instance;
         } else {
@@ -27,7 +27,7 @@ class ProtoService {
 class NetworkService {
     static __instance = null;
 
-    static getInstance() {
+    static get() {
         if (NetworkService.__instance) {
             return NetworkService.__instance;
         } else {
@@ -37,7 +37,7 @@ class NetworkService {
     }
 
     constructor() {
-        var prtSvc = ProtoService.getInstance();
+        var prtSvc = ProtoService.get();
 
         this.prtSvc = prtSvc;
         this.evtMgr = new EventManager();

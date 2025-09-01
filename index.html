@@ -15,10 +15,10 @@
         <script src="./js/views.js"></script>
     </head>
     <script>
-        ProtoService.getInstance().loadCharacterList([{num: 100, code: '@'}]);
-        NetworkService.getInstance().loadCharacterList([{num: 100, pos: {x: 10, y: 10}}]);
+        ProtoService.get().loadCharacterList([{num: 100, code: '@'}]);
+        NetworkService.get().loadCharacterList([{num: 100, pos: {x: 10, y: 10}}]);
     </script>
-    <body onload="TuiGameView.touch().bindNetworkService(NetworkService.getInstance()).render();">
+    <body onload="TuiGameView.touch().bindNetworkService(NetworkService.get()).render();">
         <h1>Hello rot.js</h1>
     </body>
 </html>

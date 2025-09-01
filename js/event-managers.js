@@ -33,7 +33,7 @@ class EventManager {
 class GlobalEventManager extends EventManager {
     static __instance = null;
 
-    static getInstance() {
+    static get() {
         if (GlobalEventManager.__instance) {
             return GlobalEventManager.__instance;
         } else {
