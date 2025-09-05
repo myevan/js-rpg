@@ -1,6 +1,11 @@
 class PlayerController {
-    constructor() {
+    constructor(evtMgr) {
         this.ctxChar = null;
+        this.evtMgr = evtMgr;
+        this.evtMgr.addListener(REQ_MOVE_UP, this.__warpByVec2.bind(this, Vector2.UP));
+        this.evtMgr.addListener(REQ_MOVE_DOWN, this.__warpByVec2.bind(this, Vector2.DOWN));
+        this.evtMgr.addListener(REQ_MOVE_LEFT, this.__warpByVec2.bind(this, Vector2.LEFT));
+        this.evtMgr.addListener(REQ_MOVE_RIGHT, this.__warpByVec2.bind(this, Vector2.RIGHT));
     }
 
     bindCharacter(ctxChar) {
@@ -9,16 +14,10 @@ class PlayerController {
 
     bindView(view) {
         this.view = view;
-        this.view.evtMgr.addListener(ON_KEY_DOWN, this.__onKeyDown.bind(this));
     }
 
-    __onKeyDown(inpVec2) {
-        // UP 키 입력 벡터(0, +1) -> TUI 월드 벡터(0, -1) 반대 방향
-        // DOWN 키 입력 벡터(0, -1) -> TUI 월드 벡터(0, +1) 반대 방향
-        // LEFT 키 입력 벡터(-1, 0) -> TUI 월드 벡터(-1, 0) 같은 방향
-        // RIGHT 키 입력 벡터(+1, 0) -> TUI 월드 벡터(+1, 0) 같은 방향
-        var tuiVec2 = inpVec2.to_scale2(1, -1);
-        this.ctxChar.warpWithVec2(tuiVec2);
+    __warpByVec2(dirVec2) {
+        this.ctxChar.warpByVec2(dirVec2);
         this.view.render();
     }
 }

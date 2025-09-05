@@ -8,7 +8,7 @@ class CharacterContext {
         this.pos = pos;
     }
 
-    warpWithVec2(vec2) {
+    warpByVec2(vec2) {
         this.pos.x += vec2.x;
         this.pos.y += vec2.y;
     }

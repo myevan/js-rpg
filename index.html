@@ -6,6 +6,7 @@
         <script src="./js/core-framework/core-consts.js"></script>
         <script src="./js/core-framework/core-managers.js"></script>
         <script src="./js/core-framework/core-primitives.js"></script>
+        <script src="./js/hkn-client/hkn-configs.js"></script>
         <script src="./js/hkn-client/hkn-consts.js"></script>
         <script src="./js/hkn-client/hkn-contexts.js"></script>
         <script src="./js/hkn-client/hkn-controllers.js"></script>
@@ -14,6 +15,7 @@
         <script src="./js/hkn-client/hkn-packets.js"></script>
         <script src="./js/hkn-client/hkn-proto-tables.js"></script>
         <script src="./js/hkn-client/hkn-protos.js"></script>
+        <script src="./js/hkn-client/hkn-requests.js"></script>
         <script src="./js/hkn-client/hkn-services.js"></script>
         <script src="./js/hkn-client/hkn-globals.js"></script>
         <script src="./js/tui-framework/tui_views.js"></script>
@@ -24,9 +26,15 @@
         var rpgMode = GlobalRpgMode.touch();
         rpgMode.prtSvc.loadCharacterList([{num: 100, code: '@'}]);
         rpgMode.ctxSvc.loadCharacterList({
-            pktRoomCharList: [new CharacterPacket({id: 1, num: 100, pos: {x: 10, y: 10}})], 
+            pktRoomCharList: [new CharacterPacket({id: 1, num: 100, pos: {x: 10, y: -10}})], 
             pktMainCharId: 1
         });
+        rpgMode.cfgSvc.bindKeyConfigList([
+            {key: 'ArrowUp', reqCode: REQ_MOVE_UP},
+            {key: 'ArrowDown', reqCode: REQ_MOVE_DOWN},
+            {key: 'ArrowLeft', reqCode: REQ_MOVE_LEFT},
+            {key: 'ArrowRight', reqCode: REQ_MOVE_RIGHT},
+        ]);
     </script>
     <body onload="GlobalRpgMode.touch().preare();">
         <h1>Hello rot.js</h1>

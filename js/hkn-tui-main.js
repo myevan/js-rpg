@@ -8,10 +8,16 @@ class TuiRpgView extends TuiGameView {
         console.assert(this.mode, "NOT_BOUND_MODE");
         this.display.clear();
         this.mode.ctxSvc.ctxCharMgr.foreach(ctxChar => {
-            this.display.draw(ctxChar.pos.x, ctxChar.pos.y, ctxChar.getCode());
+            this.display.draw(ctxChar.pos.x, -ctxChar.pos.y, ctxChar.getCode());
         });
     }
 
+    _onKeyDown(event) {
+        var reqCode = this.mode.cfgSvc.inpCfg.getRequestCodeByKey(event.key);
+        if (reqCode) {
+            this.mode.evtMgr.emit(reqCode, new ReqMove(event.key));
+        }
+    }
 }
 
 class GlobalRpgMode extends RpgMode {

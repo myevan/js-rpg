@@ -1,3 +1,16 @@
+class ConfigService {
+    constructor() {
+        this.inpCfg = new InputConfig();
+    }
+
+    bindKeyConfigList(keyCfgList) {
+        for (var keyCfg of keyCfgList) {
+            this.inpCfg.keyToReqCode[keyCfg.key] = keyCfg.reqCode;
+        }
+        return this;
+    }
+}
+
 class ProtoService {
     constructor() {
         this.tblCharacter = new CharacterProtoTable();
