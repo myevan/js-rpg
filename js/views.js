@@ -14,23 +14,29 @@ class TuiGameView {
         var display = new ROT.Display();
         var container = display.getContainer();
         document.body.appendChild(container);
+        document.addEventListener('keydown', this.__onKeyDown.bind(this));
+
         this.display = display;
-
-        this.networkSvc = null;
+        this.mode = null;
     }
 
-    bindNetworkService(networkSvc) {
-        console.assert(this.networkSvc == null, "ALREADY_BOUND_NETWORK_SERVICE");
-        this.networkSvc = networkSvc;
-        this.networkSvc.evtMgr.addListener(ON_CHARACTER_LIST_LOADED, this.render.bind(this));
+    bindMode(mode) {
+        this.mode = mode;
+        this.mode.onViewBound(this);
         return this;
     }
 
-    render() {
-        console.assert(this.networkSvc, "NOT_BOUND_NETWORK_SERVICE");
-        for (var ctxCharacter of this.networkSvc.ctxCharacterMgr.ctxCharacterList) {
-            this.display.draw(ctxCharacter.pos.x, ctxCharacter.pos.y, ctxCharacter.prtCharacter.code);
-        }
+    invalidate() {
+        console.assert(this.mode, "NOT_BOUND_MODE");
+        this.display.clear();
+        this.mode.ctxSvc.ctxCharMgr.foreach(ctxChar => {
+            this.display.draw(ctxChar.pos.x, ctxChar.pos.y, ctxChar.getCode());
+        });
         return this;
     }
+
+    __onKeyDown(event) {
+        this.mode.onKeyDown(event);
+    }
+
 }

@@ -1,5 +1,6 @@
 class CharacterPacket {
-    constructor({ num, pos }) {
+    constructor({ id, num, pos }) {
+        this.id = id;
         this.num = num;
         this.pos = pos;
     }

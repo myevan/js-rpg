@@ -24,15 +24,15 @@ class ProtoService {
     }
 }
 
-class NetworkService {
+class ContextService {
     static __instance = null;
 
     static get() {
-        if (NetworkService.__instance) {
-            return NetworkService.__instance;
+        if (ContextService.__instance) {
+            return ContextService.__instance;
         } else {
-            NetworkService.__instance = new NetworkService();
-            return NetworkService.__instance;
+            ContextService.__instance = new ContextService();
+            return ContextService.__instance;
         }
     }
 
@@ -41,16 +41,19 @@ class NetworkService {
 
         this.prtSvc = prtSvc;
         this.evtMgr = new EventManager();
-        this.ctxCharacterMgr = new CharacterContextManager(prtSvc);
+        this.ctxCharMgr = new CharacterContextManager(prtSvc);
+        this.ctxMainChar = null;
     }
 
-    loadCharacterList(rawList) {
-        for (var raw of rawList) {
-            var pktCharacter = new CharacterPacket(raw);
-            this.ctxCharacterMgr.spawn(pktCharacter);
+    loadCharacterList( { pktRoomCharList, pktMainCharId }) {
+        for (var pktChar of pktRoomCharList) {
+            this.ctxCharMgr.spawn(pktChar);
         }
+
+        this.ctxMainChar = this.ctxCharMgr.findById(pktMainCharId);
 
         this.evtMgr.emit(ON_CHARACTER_LIST_LOADED);
         return this;
     }
+
 }
