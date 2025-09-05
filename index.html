@@ -3,27 +3,32 @@
     <head>
         <title>rot.js tutorial game</title>
         <script src="https://cdn.jsdelivr.net/npm/rot-js@2/dist/rot.js"></script>
-        <script src="./js/context-managers.js"></script>
-        <script src="./js/contexts.js"></script>
-        <script src="./js/controllers.js"></script>
-        <script src="./js/event-consts.js"></script>
-        <script src="./js/event-managers.js"></script>
-        <script src="./js/foundation.js"></script>
-        <script src="./js/modes.js"></script>
-        <script src="./js/packets.js"></script>
-        <script src="./js/proto-tables.js"></script>
-        <script src="./js/protos.js"></script>
-        <script src="./js/services.js"></script>
-        <script src="./js/views.js"></script>
+        <script src="./js/core-framework/core-consts.js"></script>
+        <script src="./js/core-framework/core-managers.js"></script>
+        <script src="./js/core-framework/core-primitives.js"></script>
+        <script src="./js/hkn-client/hkn-consts.js"></script>
+        <script src="./js/hkn-client/hkn-contexts.js"></script>
+        <script src="./js/hkn-client/hkn-controllers.js"></script>
+        <script src="./js/hkn-client/hkn-managers.js"></script>
+        <script src="./js/hkn-client/hkn-modes.js"></script>
+        <script src="./js/hkn-client/hkn-packets.js"></script>
+        <script src="./js/hkn-client/hkn-proto-tables.js"></script>
+        <script src="./js/hkn-client/hkn-protos.js"></script>
+        <script src="./js/hkn-client/hkn-services.js"></script>
+        <script src="./js/hkn-client/hkn-globals.js"></script>
+        <script src="./js/tui-framework/tui_views.js"></script>
+        <script src="./js/hkn-tui-main.js"></script>
+
     </head>
     <script>
-        ProtoService.get().loadCharacterList([{num: 100, code: '@'}]);
-        ContextService.get().loadCharacterList({
+        var rpgMode = GlobalRpgMode.touch();
+        rpgMode.prtSvc.loadCharacterList([{num: 100, code: '@'}]);
+        rpgMode.ctxSvc.loadCharacterList({
             pktRoomCharList: [new CharacterPacket({id: 1, num: 100, pos: {x: 10, y: 10}})], 
             pktMainCharId: 1
         });
     </script>
-    <body onload="TuiGameView.touch().bindMode(new GameMode(ProtoService.get(), ContextService.get())).invalidate();">
+    <body onload="GlobalRpgMode.touch().preare();">
         <h1>Hello rot.js</h1>
     </body>
 </html>

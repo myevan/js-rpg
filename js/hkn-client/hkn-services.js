@@ -1,15 +1,4 @@
 class ProtoService {
-    static __instance = null;
-
-    static get() {
-        if (ProtoService.__instance) {
-            return ProtoService.__instance;
-        } else {
-            ProtoService.__instance = new ProtoService();
-            return ProtoService.__instance;
-        }
-    }
-
     constructor() {
         this.tblCharacter = new CharacterProtoTable();
     }
@@ -25,20 +14,7 @@ class ProtoService {
 }
 
 class ContextService {
-    static __instance = null;
-
-    static get() {
-        if (ContextService.__instance) {
-            return ContextService.__instance;
-        } else {
-            ContextService.__instance = new ContextService();
-            return ContextService.__instance;
-        }
-    }
-
-    constructor() {
-        var prtSvc = ProtoService.get();
-
+    constructor(prtSvc) {
         this.prtSvc = prtSvc;
         this.evtMgr = new EventManager();
         this.ctxCharMgr = new CharacterContextManager(prtSvc);
@@ -55,5 +31,4 @@ class ContextService {
         this.evtMgr.emit(ON_CHARACTER_LIST_LOADED);
         return this;
     }
-
 }

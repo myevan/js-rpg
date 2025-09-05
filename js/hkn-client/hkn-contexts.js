@@ -8,9 +8,9 @@ class CharacterContext {
         this.pos = pos;
     }
 
-    addPos(dir) {
-        this.pos.x += dir.x;
-        this.pos.y += dir.y;
+    warpWithVec2(vec2) {
+        this.pos.x += vec2.x;
+        this.pos.y += vec2.y;
     }
 
     getCode() {

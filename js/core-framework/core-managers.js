@@ -29,16 +29,3 @@ class EventManager {
         return this;
     }
 }
-
-class GlobalEventManager extends EventManager {
-    static __instance = null;
-
-    static get() {
-        if (GlobalEventManager.__instance) {
-            return GlobalEventManager.__instance;
-        } else {
-            GlobalEventManager.__instance = new GlobalEventManager();
-            return GlobalEventManager.__instance;
-        }
-    }
-}
