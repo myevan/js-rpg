@@ -22,7 +22,45 @@ class TuiRpgView extends TuiGameView {
 
 class TuiRpgPresenter extends RpgPresenter {
     showInfo(message) {
-        alert(message);
+        this.showModal(message);
+    }
+
+    async showModal(message) {
+        // 기존 모달이 있다면 제거
+        const existingModal = document.getElementById('game-modal');
+        if (existingModal) {
+            existingModal.remove();
+        }
+
+        try {
+            // HTML 템플릿 로드
+            const response = await fetch('./templates/modal.html');
+            const template = await response.text();
+            
+            // 템플릿에서 플레이스홀더 치환
+            const htmlContent = template.replace('{{MESSAGE}}', message);
+
+            // 모달 HTML 생성
+            const modal = document.createElement('div');
+            modal.id = 'game-modal';
+            modal.innerHTML = htmlContent;
+
+            // 모달을 body에 추가
+            document.body.appendChild(modal);
+
+            // ESC 키로 모달 닫기
+            const handleKeyDown = (event) => {
+                if (event.key === 'Escape') {
+                    modal.remove();
+                    document.removeEventListener('keydown', handleKeyDown);
+                }
+            };
+            document.addEventListener('keydown', handleKeyDown);
+        } catch (error) {
+            console.error('모달 템플릿 로드 실패:', error);
+            // 폴백: 간단한 alert 사용
+            alert(message);
+        }
     }
 }
 
