@@ -1,7 +1,7 @@
 <!doctype html>
 <html>
     <head>
-        <title>rot.js tutorial game</title>
+        <title>TUI: Hundred Knights</title>
         <script src="https://cdn.jsdelivr.net/npm/rot-js@2/dist/rot.js"></script>
         <script src="./js/core-framework/core-consts.js"></script>
         <script src="./js/core-framework/core-managers.js"></script>
@@ -24,9 +24,15 @@
     </head>
     <script>
         var rpgMode = GlobalRpgMode.touch();
-        rpgMode.prtSvc.loadCharacterList([{num: 100, code: '@'}]);
+        rpgMode.prtSvc.loadCharacterList([
+            {num: 100, code: '@'},
+            {num: 1000, code: '?'},
+        ]);
         rpgMode.ctxSvc.loadCharacterList({
-            pktRoomCharList: [new CharacterPacket({id: 1, num: 100, pos: {x: 10, y: -10}})], 
+            pktRoomCharList: [
+                {id: 1, num: 100, pos: {x: 10, y: -10}},
+                {id: 2, num: 1000, pos: {x: 15, y: -15}}
+            ], 
             pktMainCharId: 1
         });
         rpgMode.cfgSvc.bindKeyConfigList([
@@ -37,6 +43,6 @@
         ]);
     </script>
     <body onload="GlobalRpgMode.touch().preare();">
-        <h1>Hello rot.js</h1>
+        <h1>Plain</h1>
     </body>
 </html>
