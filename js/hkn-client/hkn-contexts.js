@@ -17,3 +17,9 @@ class CharacterContext {
         return this.prtChar.code;
     }
 }
+
+class PlayerContext {
+    constructor() {
+        this.tutorailNum = 0;
+    }
+}

@@ -19,6 +19,10 @@ class TuiGameView {
         this.display = display;
     }
 
+    alert(message) {
+        alert(message);
+    }
+
     _onKeyDown(event) {
         console.debug(`__onKeyDown(unhandled_key:${event.key})`);
     }

@@ -30,6 +30,7 @@ class ContextService {
     constructor(prtSvc) {
         this.prtSvc = prtSvc;
         this.evtMgr = new EventManager();
+        this.ctxPlayer = new PlayerContext();
         this.ctxCharMgr = new CharacterContextManager(prtSvc);
         this.ctxMainChar = null;
     }

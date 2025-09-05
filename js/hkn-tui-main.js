@@ -20,6 +20,12 @@ class TuiRpgView extends TuiGameView {
     }
 }
 
+class TuiRpgPresenter extends RpgPresenter {
+    showInfo(message) {
+        alert(message);
+    }
+}
+
 class GlobalRpgMode extends RpgMode {
     static __instance = null;
 
@@ -32,13 +38,19 @@ class GlobalRpgMode extends RpgMode {
         }
     }
 
-    preare() {
-        super.prepare();
+    constructor() {
+        super();
 
+        this.view = null;
+    }
+
+    _onPrepare() {
         var view = new TuiRpgView(this);
         this.playerController.bindView(view);
         this.view = view;
         this.view.render();
-        return this;
+
+        this.presenter = new TuiRpgPresenter();
+        this._bindPresenter(this.presenter);
     }
 }

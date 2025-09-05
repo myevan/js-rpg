@@ -1,6 +1,7 @@
 <!doctype html>
 <html>
     <head>
+        <meta charset="UTF-8">
         <title>TUI: Hundred Knights</title>
         <script src="https://cdn.jsdelivr.net/npm/rot-js@2/dist/rot.js"></script>
         <script src="./js/core-framework/core-consts.js"></script>
@@ -13,10 +14,12 @@
         <script src="./js/hkn-client/hkn-managers.js"></script>
         <script src="./js/hkn-client/hkn-modes.js"></script>
         <script src="./js/hkn-client/hkn-packets.js"></script>
+        <script src="./js/hkn-client/hkn-presenters.js"></script>
         <script src="./js/hkn-client/hkn-proto-tables.js"></script>
         <script src="./js/hkn-client/hkn-protos.js"></script>
         <script src="./js/hkn-client/hkn-requests.js"></script>
         <script src="./js/hkn-client/hkn-services.js"></script>
+        <script src="./js/hkn-client/hkn-strings.js"></script>
         <script src="./js/hkn-client/hkn-globals.js"></script>
         <script src="./js/tui-framework/tui_views.js"></script>
         <script src="./js/hkn-tui-main.js"></script>
@@ -42,7 +45,7 @@
             {key: 'ArrowRight', reqCode: REQ_MOVE_RIGHT},
         ]);
     </script>
-    <body onload="GlobalRpgMode.touch().preare();">
+    <body onload="GlobalRpgMode.touch().prepare().start();">
         <h1>Plain</h1>
     </body>
 </html>
